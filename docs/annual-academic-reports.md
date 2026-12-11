@@ -9,7 +9,7 @@
 - Annual XP/streak come from `user_academic_years`, not `profiles`. The 2026 baseline preserves its migrated balance. No unverified global achievement history is attributed to a year.
 - PDFs are generated only on request, locally, using pinned jsPDF/AutoTable files with MIT licenses. Libraries load lazily from the same site (about 453 KB combined uncompressed); no external PDF service, storage bucket or service key is used.
 - The filename is `Reporte de [full name] - [start]-[end].pdf`, sanitized for filesystem characters. Missing names never fall back to an email address or UUID.
-- The circular existing 192px logo keeps PDFs compact; no logo asset is changed. White A4 pages include an executive metric grid, a mutually exclusive task balance, grade/attendance bars, goal/project progress, full tables, evidence coverage and a final report block. Pagination repeats table headers and page numbers. Empty sections use short callouts instead of empty tables.
+- The cover uses the official 192px Edunity symbol (`favicon-192.png`). White A4 pages include an executive metric grid, a mutually exclusive task balance, grade/attendance bars, goal/project progress, full tables, evidence coverage and a final report block. Pagination repeats table headers and page numbers. Empty sections use short callouts instead of empty tables.
 
 ## Immutable deletion history
 

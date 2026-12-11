@@ -9661,12 +9661,71 @@ function initStudyPet() {
     let startY = 0;
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-pet.addEventListener('pointerdown', event => {
+    const robot = pet.querySelector('.pet-robot');
+    const lead = pet.querySelector('.pet-bubble-writing strong');
+    const rest = pet.querySelector('.pet-bubble-rest');
+    const label = pet.getAttribute('aria-label') || '';
+    const firstWordEnd = label.indexOf(' ');
+    let pointerOnRobot = false;
+    let keyboardFocus = false;
+    let typingTimer = 0;
+
+    const writePreview = length => {
+        lead.textContent = label.slice(0, Math.min(firstWordEnd, length));
+        rest.textContent = label.slice(firstWordEnd, length);
+    };
+
+    const syncPreview = () => {
+        if (!robot || !lead || !rest || firstWordEnd < 1) return;
+        const show = !dragging && (pointerOnRobot || keyboardFocus);
+        if (show === pet.classList.contains('is-previewing')) return;
+
+        window.clearTimeout(typingTimer);
+        pet.classList.toggle('is-previewing', show);
+        pet.classList.remove('is-typing');
+        writePreview(0);
+        if (!show) return;
+        if (shouldReduceLandingTutorMotion()) {
+            writePreview(label.length);
+            return;
+        }
+
+        let length = 0;
+        pet.classList.add('is-typing');
+        const typeNext = () => {
+            length = shouldReduceLandingTutorMotion() ? label.length : length + 1;
+            writePreview(length);
+            if (length < label.length) typingTimer = window.setTimeout(typeNext, 42);
+            else pet.classList.remove('is-typing');
+        };
+        typingTimer = window.setTimeout(typeNext, 125);
+    };
+
+    robot?.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        pointerOnRobot = true;
+        syncPreview();
+    });
+    robot?.addEventListener('pointerleave', () => {
+        pointerOnRobot = false;
+        syncPreview();
+    });
+    pet.addEventListener('focus', () => {
+        keyboardFocus = pet.matches(':focus-visible');
+        syncPreview();
+    });
+    pet.addEventListener('blur', () => {
+        keyboardFocus = false;
+        syncPreview();
+    });
+
+    pet.addEventListener('pointerdown', event => {
         if (event.button !== undefined && event.button !== 0) return;
         dragging = true;
         moved = false;
         pet.classList.add('dragging');
         pet.setPointerCapture(event.pointerId);
+        syncPreview();
 
         const rect = pet.getBoundingClientRect();
         startX = event.clientX;
@@ -9696,6 +9755,9 @@ pet.addEventListener('pointerdown', event => {
         dragging = false;
         pet.classList.remove('dragging');
         if (pet.hasPointerCapture(event.pointerId)) pet.releasePointerCapture(event.pointerId);
+        pointerOnRobot = event.type === 'pointerup'
+            && event.pointerType !== 'touch' && Boolean(robot?.matches(':hover'));
+        syncPreview();
     };
 
     pet.addEventListener('pointerup', stopDrag);

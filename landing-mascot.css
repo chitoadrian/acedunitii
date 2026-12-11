@@ -11,6 +11,7 @@
     width: max-content;
     height: max-content;
     max-width: calc(100vw - 32px);
+    pointer-events: none;
     transform: none !important;
     animation: none !important;
 }
@@ -23,6 +24,7 @@ body:is(.light-theme, .light-mode, [data-theme="light"]) #landing-page #study-pe
 #landing-page #study-pet .pet-robot {
     width: 112px;
     height: 129px;
+    pointer-events: auto;
     transform: none;
     animation: none !important;
     transition: transform 150ms ease;
@@ -50,6 +52,37 @@ body:is(.light-theme, .light-mode, [data-theme="light"]) #landing-page #study-pe
     font-size: 12px !important;
     font-weight: 500;
     line-height: 1.4;
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(5px);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+#landing-page #study-pet.is-previewing .pet-bubble {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+}
+#landing-page #study-pet :is(.pet-bubble-size, .pet-bubble-writing) { grid-area: 1 / 1; }
+#landing-page #study-pet .pet-bubble-size { visibility: hidden; }
+#landing-page #study-pet .pet-bubble-cursor {
+    display: none;
+    position: relative;
+    width: 0;
+    height: 0;
+}
+#landing-page #study-pet .pet-bubble-cursor::after {
+    content: "";
+    position: absolute;
+    inset: auto auto -.12em 2px;
+    width: 2px;
+    height: .95em;
+    border-radius: 2px;
+    background: currentColor;
+}
+#landing-page #study-pet.is-typing .pet-bubble-cursor {
+    display: inline-block;
+    animation: edunity-bot-caret 550ms step-end infinite;
 }
 #landing-page #study-pet .pet-bubble strong {
     color: var(--mascot-accent) !important;
@@ -65,6 +98,9 @@ body:is(.light-theme, .light-mode, [data-theme="light"]) #landing-page #study-pe
 #landing-page #study-pet .pet-bubble::before { top: calc(50% + 1px); }
 #landing-page #study-pet .pet-bubble::after { top: calc(50% + 8px); }
 #landing-page #study-pet:focus-visible {
+    outline: none;
+}
+#landing-page #study-pet:focus-visible .pet-robot {
     outline: 2px solid #809bd7;
     outline-offset: 6px;
     border-radius: 18px;
@@ -99,8 +135,18 @@ body:is(.light-theme, .light-mode, [data-theme="light"]) #landing-page #study-pe
     transform-origin: 111px 120px;
     animation: edunity-bot-wave-idle 8s ease-in-out infinite;
 }
-#landing-page #study-pet:is(:hover, :focus-visible) .edunity-bot-wave {
-    animation: edunity-bot-wave-greet 1.4s ease-in-out infinite;
+#landing-page #study-pet .edunity-bot-typing-pose,
+#landing-page #study-pet.is-previewing :is(.edunity-bot-wave, .edunity-bot-idle-arm) {
+    display: none;
+}
+#landing-page #study-pet.is-previewing .edunity-bot-typing-pose { display: inline; }
+#landing-page #study-pet .edunity-bot-type-left { transform-origin: 48px 118px; }
+#landing-page #study-pet .edunity-bot-type-right { transform-origin: 112px 118px; }
+#landing-page #study-pet.is-typing .edunity-bot-type-left {
+    animation: edunity-bot-type-left 440ms ease-in-out infinite;
+}
+#landing-page #study-pet.is-typing .edunity-bot-type-right {
+    animation: edunity-bot-type-right 440ms ease-in-out 220ms infinite;
 }
 #landing-page #study-pet .edunity-bot-shadow {
     fill: rgba(68, 88, 132, .18);
@@ -140,9 +186,16 @@ body:is(.light-theme, .light-mode, [data-theme="light"]) #landing-page #study-pe
     68%, 82% { transform: rotate(-10deg); }
     75% { transform: rotate(1deg); }
 }
-@keyframes edunity-bot-wave-greet {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(-24deg); }
+@keyframes edunity-bot-type-left {
+    0%, 100% { transform: rotate(-8deg); }
+    42% { transform: translateY(2px) rotate(13deg); }
+}
+@keyframes edunity-bot-type-right {
+    0%, 100% { transform: rotate(8deg); }
+    42% { transform: translateY(2px) rotate(-13deg); }
+}
+@keyframes edunity-bot-caret {
+    50% { opacity: 0; }
 }
 @keyframes edunity-bot-shadow {
     0%, 100% { transform: scaleX(1); opacity: .8; }
@@ -176,4 +229,9 @@ body:is(.light-theme, .light-mode, [data-theme="light"]) #landing-page #study-pe
         animation: none !important;
         transition: none !important;
     }
+}
+:is(.performance-mode, .reduce-app-motion) #landing-page #study-pet,
+:is(.performance-mode, .reduce-app-motion) #landing-page #study-pet * {
+    animation: none !important;
+    transition: none !important;
 }
