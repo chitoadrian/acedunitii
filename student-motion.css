@@ -1,33 +1,45 @@
 /* Effects belong to the authenticated shell, including dialogs mounted in body. */
 body.student-active {
-    --student-motion-ease: cubic-bezier(.2, .72, .28, 1);
-    --student-motion-accent: rgb(152 168 255 / 54%);
+    --student-motion-ease: cubic-bezier(.25, .65, .3, 1);
+    --student-motion-accent: #9caeff;
+    --student-motion-glow: rgb(112 132 239 / 23%);
+    --student-dialog-time: 380ms;
+    --student-dialog-rise: 24px;
+    --student-card-lift: -5px;
 }
 
 body.student-active.light-theme {
-    --student-motion-accent: rgb(70 80 185 / 48%);
+    --student-motion-accent: #5269c9;
+    --student-motion-glow: rgb(67 88 202 / 15%);
+}
+
+/* Keep interaction feedback in performance mode, without extra shadows. */
+html.performance-mode body.student-active {
+    --student-dialog-time: 320ms;
+    --student-dialog-rise: 20px;
+    --student-card-lift: -4px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    html:not(.reduce-app-motion, .performance-mode) body.student-active {
+    html:not(.reduce-app-motion) body.student-active {
         /* Modal surfaces keep their existing layout, focus and click targets. */
-        & > :is(.quick-modal:not(.task-delete-modal, .password-modal), .gp-modal, .gp-reminder-warning),
+        & > :is(.quick-modal:not(.password-modal, .is-closing), .gp-modal, .gp-reminder-warning),
         & #app-page :is(.settings-modal, .academic-year-welcome):not([hidden], [aria-hidden="true"]) {
-            animation: student-overlay-enter 150ms ease-out backwards;
+            animation: student-overlay-enter 230ms ease-out backwards;
         }
 
-        & > .quick-modal:not(.task-delete-modal, .password-modal) > .quick-modal-card,
+        & > .quick-modal:not(.password-modal, .is-closing) > .quick-modal-card,
         & > .gp-modal > .gp-modal-card,
         & > .gp-reminder-warning > .gp-reminder-warning-card,
         & #app-page :is(.settings-modal, .academic-year-welcome):not([hidden], [aria-hidden="true"])
             > :is(.settings-modal-card, .academic-year-welcome-card) {
-            animation: student-dialog-enter 220ms var(--student-motion-ease) backwards;
+            animation: student-dialog-enter var(--student-dialog-time) var(--student-motion-ease) backwards;
         }
 
         & #app-page :is(#academic-year-menu, .academic-notification-panel):not([hidden]),
         & #app-page .evaluation-menu.is-open,
         & #app-page :is(.gp-menu, .gp-stage-menu)[open] > div {
-            animation: student-popover-enter 165ms var(--student-motion-ease) backwards;
+            animation: student-popover-enter 235ms var(--student-motion-ease) backwards;
         }
 
         /* No sticky hover on touch. Limit press feedback to real buttons. */
@@ -39,7 +51,7 @@ body.student-active.light-theme {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    html:not(.reduce-app-motion, .performance-mode) body.student-active {
+    html:not(.reduce-app-motion) body.student-active {
         & #app-page :is(
             .dashboard-stat-card, .dashboard-next-step, .dashboard-panel-card,
             .subject-card, .task-card-premium, .evaluation-card, .event-item, .calendar-sync-card,
@@ -51,61 +63,70 @@ body.student-active.light-theme {
         ) {
             /* An inset outline doesn't resize the grid or create a stacking context
                around cards whose menus and tooltips extend outside their edges. */
-            outline: 1px solid transparent;
-            outline-offset: -1px;
-            transition: outline-color 170ms ease, border-color 170ms ease,
-                box-shadow 170ms ease, transform 180ms var(--student-motion-ease),
-                translate 180ms var(--student-motion-ease);
+            outline: 2px solid transparent;
+            outline-offset: -2px;
+            transition: outline-color 190ms ease, border-color 190ms ease,
+                box-shadow 230ms ease, transform 230ms var(--student-motion-ease),
+                translate 230ms var(--student-motion-ease);
 
             &:is(:hover, :focus-within) { outline-color: var(--student-motion-accent); }
         }
 
-        /* Only compact Dashboard cards lift; leave popovers, charts and large
-           containers still. Other modules keep their existing card movement. */
+        /* Keep cards with floating menus and larger containers in place. */
         & #app-page .dashboard-stat-card:hover {
-            translate: 0 -2px;
+            translate: 0 var(--student-card-lift);
         }
 
         & :is(#app-page, .quick-modal:not(.password-modal), .gp-modal, .gp-reminder-warning)
             :is(button, .nav-item, .google-tool-link, [role="option"], summary):not(:disabled, [aria-disabled="true"]):hover:not(:focus-visible) {
-            outline: 1px solid var(--student-motion-accent);
-            outline-offset: -1px;
-        }
-
-        & #app-page :is(.dashboard-hero-actions button, .sidebar .nav-item) {
-            transition: translate 165ms var(--student-motion-ease), background-color 165ms ease,
-                border-color 165ms ease, outline-color 165ms ease;
-        }
-
-        & #app-page :is(.dashboard-hero-actions button, .sidebar .nav-item):not(:disabled, [aria-disabled="true"]):hover {
-            translate: 0 -1px;
+            outline: 2px solid var(--student-motion-accent);
+            outline-offset: -2px;
         }
 
         /* Dashboard actions already declare their transition as important. */
-        & #app-page.page.active #dashboard .dashboard-compact-workspace .dashboard-hero-actions button {
-            transition: translate 165ms var(--student-motion-ease), background-color 165ms ease,
-                border-color 165ms ease, outline-color 165ms ease !important;
+        & #app-page.page.active #dashboard .dashboard-compact-workspace .dashboard-hero-actions button,
+        & #app-page .sidebar .nav-item {
+            outline: 2px solid transparent;
+            outline-offset: -2px;
+            transition: translate 190ms var(--student-motion-ease), background-color 190ms ease,
+                border-color 190ms ease, outline-color 190ms ease !important;
         }
+
+        & #app-page.page.active #dashboard .dashboard-compact-workspace .dashboard-hero-actions button:focus-visible,
+        & #app-page .sidebar .nav-item:focus-visible {
+            outline-color: var(--student-motion-accent);
+            outline-offset: 2px;
+        }
+
+        & #app-page.page.active #dashboard .dashboard-compact-workspace .dashboard-hero-actions button:not(:disabled, [aria-disabled="true"]):hover,
+        & #app-page .sidebar .nav-item:not([aria-disabled="true"]):hover {
+            outline-color: var(--student-motion-accent);
+            translate: 0 -2px;
+        }
+    }
+
+    html:not(.reduce-app-motion, .performance-mode) body.student-active #app-page .dashboard-stat-card:hover {
+        box-shadow: 0 9px 24px var(--student-motion-glow);
     }
 }
 
-/* Existing confirmation motion is preserved, except in the app's low-motion modes. */
-html:is(.reduce-app-motion, .performance-mode) body.student-active
+/* Preserve existing confirmation exit behavior and respect the motion switch. */
+html.reduce-app-motion body.student-active
     :is(.task-delete-modal, .task-delete-modal .task-delete-card, .academic-notification-panel) {
     animation: none !important;
 }
 
 @keyframes student-overlay-enter {
-    from { opacity: 0; }
+    from { opacity: .25; }
     to { opacity: 1; }
 }
 
 @keyframes student-dialog-enter {
-    from { opacity: .45; translate: 0 8px; scale: .98; }
+    from { opacity: .2; translate: 0 var(--student-dialog-rise); scale: .95; }
     to { opacity: 1; translate: none; scale: none; }
 }
 
 @keyframes student-popover-enter {
-    from { opacity: .45; translate: 0 -4px; }
+    from { opacity: .22; translate: 0 -9px; }
     to { opacity: 1; translate: none; }
 }
