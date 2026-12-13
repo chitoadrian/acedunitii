@@ -1,0 +1,27 @@
+# Hostinger already redirects HTTP to HTTPS at the edge. Canonicalize the
+# known www alias here without relying on client-supplied proxy headers.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,NC]
+    RewriteRule "^(?:supabase|tests|tools|node_modules)(?:/|$)" - [F,NC]
+    RewriteCond %{HTTP_HOST} ^www\.edunity\.me(?::[0-9]+)?$ [NC]
+    RewriteRule ^ https://edunity.me%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Short initial rollout; do not include subdomains or request preload.
+    Header always set Strict-Transport-Security "max-age=86400"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+
+    # Keep this in sync with the theme-preload hash and the browser smoke test.
+    # Legacy inline event handlers still exist; script elements are restricted
+    # separately. User-supplied profile image URLs may use HTTPS.
+    <FilesMatch "\.html$">
+        Header always set Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js 'sha256-/XXg5KmQzzzBtBacA/8dPsRFPlrMkNSivUal+bhLWWA='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://pskbdeqaajprfhrjortm.supabase.co wss://pskbdeqaajprfhrjortm.supabase.co; worker-src 'self' blob:; upgrade-insecure-requests"
+    </FilesMatch>
+</IfModule>

@@ -8795,13 +8795,14 @@ function viewResource(resourceId) {
     showAIResult(`Vista del recurso: ${resource.title}`, `Materia: ${resource.subject || 'General'}\nArchivo: ${resource.fileName || 'PDF'}\nTipo: ${resource.tag || resource.type || 'PDF'}\n\nDescripción:\n${resource.description || resource.content || 'Sin descripción'}\n\nCuando conectes Google Drive o Supabase Storage, esta vista podra abrir el archivo real desde la nube.`);
 }
 
-function createPdfObjectUrl(dataUrl, fallbackMime = 'application/pdf') {
-    const [header, data] = String(dataUrl || '').split(',');
-    if (!header || !data) throw new Error('Invalid PDF data URL');
-
-    const mimeMatch = header.match(/data:([^;]+)/);
-    const mime = mimeMatch ? mimeMatch[1] : fallbackMime;
-    const binary = atob(data);
+function createPdfObjectUrl(dataUrl) {
+    const encoded = String(dataUrl || '');
+    const comma = encoded.indexOf(',');
+    if (comma < 0 || !/^data:[^,]*;base64$/i.test(encoded.slice(0, comma))) {
+        throw new Error('Invalid PDF data URL');
+    }
+    const binary = atob(encoded.slice(comma + 1));
+    if (!binary.startsWith('%PDF-')) throw new Error('Invalid PDF signature');
     const bytes = [];
 
     for (let index = 0; index < binary.length; index += 1024) {
@@ -8813,7 +8814,8 @@ function createPdfObjectUrl(dataUrl, fallbackMime = 'application/pdf') {
         bytes.push(new Uint8Array(numbers));
     }
 
-    return URL.createObjectURL(new Blob(bytes, { type: mime || fallbackMime }));
+    // Stored metadata must not select an active document type such as HTML.
+    return URL.createObjectURL(new Blob(bytes, { type: 'application/pdf' }));
 }
 
 function openPdfResource(resource, recentText = 'Abriste un PDF desde Mochila Digital.', existingTab = null) {
@@ -8825,7 +8827,7 @@ function openPdfResource(resource, recentText = 'Abriste un PDF desde Mochila Di
 
     let pdfUrl = '';
     try {
-        pdfUrl = createPdfObjectUrl(resource.fileDataUrl, resource.fileMime || 'application/pdf');
+        pdfUrl = createPdfObjectUrl(resource.fileDataUrl);
     } catch (error) {
         existingTab?.close();
         notify('No se pudo preparar el PDF. Vuelve a subir el archivo.', 'error');
@@ -8836,6 +8838,7 @@ function openPdfResource(resource, recentText = 'Abriste un PDF desde Mochila Di
     if (tab) {
         tab.document.title = resource.fileName || resource.title || 'PDF';
         tab.document.body.innerHTML = '<p style="font-family: Arial, sans-serif; padding: 24px;">Abriendo PDF...</p>';
+        tab.opener = null;
         tab.location.href = pdfUrl;
         markResourceAIUsed(resource.id, recentText);
         notify('PDF abierto en una nueva pestana.', 'success');

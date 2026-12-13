@@ -1,0 +1,27 @@
+.privacy-page {
+    color-scheme: light dark;
+    margin: 0;
+    background: #f6f7fc;
+    color: #202444;
+    font: 1rem/1.65 system-ui, sans-serif;
+}
+
+.privacy-page main {
+    box-sizing: border-box;
+    max-width: 50rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+.privacy-page h1 { line-height: 1.2; }
+.privacy-page h2 { font-size: 1.2rem; margin-block-start: 1.6em; }
+.privacy-page a { color: #354fc2; }
+.privacy-link a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.landing-footer .privacy-link { margin-block: .45rem 0; }
+.register-privacy-link { font-size: .8rem; line-height: 1.45; margin-block: .75rem 0; }
+.privacy-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+
+@media (prefers-color-scheme: dark) {
+    .privacy-page { background: #101530; color: #eef1ff; }
+    .privacy-page a { color: #afc0ff; }
+}

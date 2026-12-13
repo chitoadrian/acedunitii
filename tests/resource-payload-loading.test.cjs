@@ -106,3 +106,18 @@ test('PDF viewing reserves its original tab synchronously and reuses it after th
     pending.resolve({ ...resource, fileLoaded: true, fileDataUrl: 'PDF' });
     await Promise.resolve(); await Promise.resolve(); assert.deepEqual(calls, ['open', 'read', 'show']);
 });
+
+test('The PDF viewer checks the bytes and never lets saved metadata choose an active MIME type', async () => {
+    let blob;
+    const scope = context(['createPdfObjectUrl'], {
+        atob, Blob, URL: { createObjectURL: next => { blob = next; return 'blob:test'; } }
+    });
+    const pdf = Buffer.from('%PDF-1.7\nTest').toString('base64');
+    const notPdf = Buffer.from('Not a PDF document').toString('base64');
+    assert.equal(scope.createPdfObjectUrl(`data:application/octet-stream;base64,${pdf}`), 'blob:test');
+    assert.equal(blob.type, 'application/pdf');
+    assert.match(await blob.text(), /^%PDF-/);
+    assert.throws(() => scope.createPdfObjectUrl(`data:application/pdf;base64,${notPdf}`), /Invalid PDF signature/);
+    assert.throws(() => scope.createPdfObjectUrl(`data:application/pdf,${pdf}`), /Invalid PDF data URL/);
+    assert.match(declaration('openPdfResource'), /tab\.opener = null;\s*tab\.location\.href = pdfUrl;/);
+});

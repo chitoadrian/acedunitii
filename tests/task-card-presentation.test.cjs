@@ -23,7 +23,11 @@ function rendering(historical = false, filter = 'all') {
         'taskCardIcon', 'renderTasks'].map(declaration).join('\n'), scope);
     return { scope, list, calendarCalls };
 }
-const date = offset => { const day = new Date(); day.setDate(day.getDate() + offset); return day.toISOString().slice(0, 10); };
+const date = offset => {
+    const day = new Date();
+    day.setDate(day.getDate() + offset);
+    return [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(value => String(value).padStart(2, '0')).join('-');
+};
 const tasks = [
     { id: 'a', title: 'Pendiente', due: date(10), priority: 'media', remindersEnabled: false },
     { id: 'b', title: 'Próxima', due: date(1), priority: 'alta', remindersEnabled: true },

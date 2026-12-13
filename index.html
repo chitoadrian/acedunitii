@@ -106,6 +106,7 @@
     <link rel="stylesheet" href="attendance-ui.css?v=20261028-ui-refinement-v1">
     <link rel="stylesheet" href="tutor-ui.css?v=20261028-tutor-math-response-area-v1">
     <link rel="stylesheet" href="backpack-ui.css?v=20261028-backpack-premium-v1">
+    <link rel="stylesheet" href="privacy.css?v=20261212-site-hardening-v1">
 </head>
 <body class="app-booting is-landing landing-mode landing-active">
     <script id="theme-preload">
@@ -267,11 +268,11 @@
                             <path d="M8 8h5"></path>
                             <path d="M8 12h4"></path>
                         </svg>
-                        <h3 class="mini-title">Materias</h3>
+                        <p class="mini-title">Materias</p>
                     </div>
                     <div class="hero-mini-card card-2">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tutor-robot"></use></svg>
-                        <h3 class="mini-title">Tutor</h3>
+                        <p class="mini-title">Tutor</p>
                     </div>
                     <div class="hero-mini-card card-3">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -283,7 +284,7 @@
                             <path d="M13 14h3"></path>
                             <path d="M8 17h2"></path>
                         </svg>
-                        <h3 class="mini-title">Calendario</h3>
+                        <p class="mini-title">Calendario</p>
                     </div>
                     <div class="hero-mini-card card-4">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -293,7 +294,7 @@
                             <path d="M17 16v-8"></path>
                             <path d="m15 6 2-2 3 3"></path>
                         </svg>
-                        <h3 class="mini-title">Progreso</h3>
+                        <p class="mini-title">Progreso</p>
                     </div>
                 </div>
                 </div>
@@ -444,6 +445,7 @@
 
         <footer class="landing-footer reveal">
             <p>&copy; 2026 AC Edunity. Proyecto de Grado - Gestión Educativa Inteligente Personalizada</p>
+            <p class="privacy-link"><a href="privacidad.html">Privacidad y almacenamiento local</a></p>
         </footer>
     </div>
 
@@ -489,7 +491,7 @@
                     <h2>Inicia sesión</h2>
                     <p class="auth-subtitle">Bienvenido de vuelta a <strong>AC Edunity</strong></p>
 
-                    <form id="login-form">
+                    <form id="login-form" method="post">
                         <div class="form-group">
                             <label for="login-email">Correo electrónico</label>
                             <div class="auth-input-shell">
@@ -569,7 +571,7 @@
                     </div>
                     <h2>Crear cuenta</h2>
 
-                    <form id="register-form" novalidate>
+                    <form id="register-form" method="post" novalidate aria-describedby="register-privacy-notice">
                         <div class="form-group">
                             <label for="register-name">Nombre completo</label>
                             <div class="register-input-shell">
@@ -624,6 +626,7 @@
                         </button>
                     </form>
 
+                    <p class="privacy-link register-privacy-link" id="register-privacy-notice">Consulta cómo usamos tus datos en <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad y almacenamiento local<span class="privacy-sr-only"> (abre en otra pestaña)</span></a>.</p>
                     <p class="auth-link"><span>¿Ya tienes cuenta?</span> <a href="#" onclick="showLogin()">Inicia sesión aquí</a></p>
                 </div>
             </div>
@@ -1842,7 +1845,7 @@
             <div class="academic-year-welcome-card">
                 <img src="favicon-192.png?v=20261022-official-branding-v1" alt="AC Edunity" width="64" height="64">
                 <span class="academic-year-welcome-kicker">NUEVO AÑO LECTIVO</span>
-                <h2 id="academic-year-welcome-title"></h2>
+                <h2 id="academic-year-welcome-title">Bienvenida al año lectivo</h2>
                 <p id="academic-year-welcome-description">Comienza un nuevo ciclo académico. Organiza tus nuevas materias, tareas, evaluaciones y metas para este año.</p>
                 <div class="academic-year-welcome-history"><strong>Tus datos del año anterior no se han borrado.</strong><p id="academic-year-welcome-history"></p><p>Puedes consultarlos cuando quieras desde el selector de año lectivo.</p></div>
                 <p id="academic-year-welcome-error" role="alert" hidden></p>
@@ -1851,15 +1854,15 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
     <script src="time-utils.js?v=20260902-am-pm-time-consistency-v1"></script>
     <script src="google-calendar-manual.js?v=20261025-modern-task-cards-v1"></script>
     <script src="academic-years.js?v=20261017-academic-year-rollover-welcome-v1"></script>
     <script src="academic-reports.js?v=20261022-official-branding-v1"></script>
     <script src="tutor-math.js?v=20261028-tutor-math-response-area-v1"></script>
-    <script src="app.js?v=20261211-mascot-typing-v1"></script>
+    <script src="app.js?v=20261212-site-hardening-v1"></script>
     <script src="project-map-pdf.js?v=20261026-goals-workspace-premium-v1"></script>
-    <script src="goals-projects.js?v=20261026-goals-workspace-premium-v1"></script>
+    <script src="goals-projects.js?v=20261212-site-hardening-v1"></script>
     <script src="academic-notifications.js?v=20261023-auth-dashboard-performance-v1"></script>
 </body>
 </html>
