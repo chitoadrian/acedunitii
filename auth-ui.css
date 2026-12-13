@@ -2202,7 +2202,7 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
 @media (prefers-reduced-motion: no-preference) {
     html:not(.reduce-app-motion, .performance-mode) #login-page .auth-bg-scene {
         display: block !important;
-        --auth-star-white: rgba(255, 255, 255, .35);
+        --auth-star-white: rgba(255, 255, 255, .43);
         --auth-star-blue: rgba(56, 189, 248, .55);
         --auth-star-violet: rgba(236, 72, 153, .35);
     }
@@ -2242,7 +2242,7 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
 
     #login-page .auth-bg-scene::before {
         --auth-star-tile: 528px;
-        --auth-star-period: 16s;
+        --auth-star-period: 15s;
         background:
             radial-gradient(circle at 12% 28%, var(--auth-star-blue) 0 1.6px, transparent 3px),
             radial-gradient(circle at 62% 78%, var(--auth-star-blue) 0 1.6px, transparent 3px),
@@ -2254,7 +2254,7 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
 
     #login-page .auth-bg-scene::after {
         --auth-star-tile: 432px;
-        --auth-star-period: 28s;
+        --auth-star-period: 25s;
         background:
             radial-gradient(circle at 46% 25%, var(--auth-star-white) 0 1px, transparent 2.4px),
             radial-gradient(circle at 96% 75%, var(--auth-star-white) 0 1px, transparent 2.4px) !important;
