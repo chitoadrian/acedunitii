@@ -40,7 +40,7 @@ test('Policy pins an exact script allowlist, theme hash and both external librar
     assert.match(html, /<form id="register-form" method="post"/);
 });
 
-test('Public privacy notice is linked from landing and registration; landing headings never skip a level', () => {
+test('Public privacy notice stays in the landing footer; landing headings never skip a level', () => {
     const landing = html.split('<!-- LANDING PAGE -->')[1].split('<!-- LOGIN PAGE -->')[0];
     const headings = [...landing.matchAll(/<h([1-6])\b/g)].map(match => Number(match[1]));
     assert.equal(headings[0], 1);
@@ -48,7 +48,9 @@ test('Public privacy notice is linked from landing and registration; landing hea
     assert.ok(headings.every((heading, i) => i === 0 || heading <= headings[i - 1] + 1));
     assert.equal((landing.match(/href="privacidad\.html"/g) || []).length, 1);
     assert.match(landing, /<footer class="landing-footer reveal">\s*<p>&copy;[^<]*<\/p>\s*<p class="privacy-link landing-privacy-link"><a href="privacidad.html">Política de privacidad<\/a>/);
-    assert.match(html, /id="register-privacy-notice"[^>]*>[^<]*<a href="privacidad.html"/);
+    const registration = html.split('<!-- REGISTER PAGE -->')[1].split('<!-- MAIN APP -->')[0];
+    assert.doesNotMatch(registration, /register-privacy-notice|href="privacidad\.html"/);
+    assert.match(registration, /<form id="register-form" method="post" novalidate>/);
     const privacy = read('privacidad.html');
     assert.match(privacy, /<link rel="canonical" href="https:\/\/edunity\.me\/privacidad\.html">/);
     assert.match(privacy, /<header class="privacy-document-header">\s*<img class="privacy-document-logo"[^>]+alt="Logo de AC Edunity"/);
