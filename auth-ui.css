@@ -2193,43 +2193,43 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
     box-shadow: 0 0 0 1000px var(--auth-input-bg) inset !important;
 }
 
-/* Keep the legacy decorative layers hidden; login opts into the star drift below. */
+/* Keep legacy decorative layers hidden until either auth view opts into star drift. */
 #login-page .auth-bg-scene,
 #register-page .auth-bg-scene {
     display: none !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    html:not(.reduce-app-motion, .performance-mode) #login-page .auth-bg-scene {
+    html:not(.reduce-app-motion, .performance-mode) :is(#login-page, #register-page) .auth-bg-scene {
         display: block !important;
         --auth-star-white: rgba(255, 255, 255, .43);
         --auth-star-blue: rgba(56, 189, 248, .55);
         --auth-star-violet: rgba(236, 72, 153, .35);
     }
 
-    html:not(.reduce-app-motion, .performance-mode) body.light-theme #login-page .auth-bg-scene {
+    html:not(.reduce-app-motion, .performance-mode) body.light-theme :is(#login-page, #register-page) .auth-bg-scene {
         --auth-star-white: rgba(37, 99, 235, .46);
         --auth-star-blue: rgba(37, 99, 235, .62);
         --auth-star-violet: rgba(124, 58, 237, .56);
     }
 
     /* Move only the dots. The blue/purple background and its diagonal light stay in place. */
-    html:not(.reduce-app-motion, .performance-mode) body:not(.light-theme) #login-page .auth-container::after {
+    html:not(.reduce-app-motion, .performance-mode) body:not(.light-theme) :is(#login-page, #register-page) .auth-container::after {
         background: linear-gradient(120deg, transparent 0 42%, rgba(56, 189, 248, .10) 43%, transparent 44% 66%, rgba(124, 58, 237, .10) 67%, transparent 68%) !important;
         animation: none !important;
     }
 
-    html:not(.reduce-app-motion, .performance-mode) body.light-theme #login-page .auth-container::after {
+    html:not(.reduce-app-motion, .performance-mode) body.light-theme :is(#login-page, #register-page) .auth-container::after {
         content: none !important;
         animation: none !important;
     }
 
-    #login-page .auth-bg-scene .auth-star {
+    :is(#login-page, #register-page) .auth-bg-scene .auth-star {
         display: none !important;
     }
 
-    #login-page .auth-bg-scene::before,
-    #login-page .auth-bg-scene::after {
+    :is(#login-page, #register-page) .auth-bg-scene::before,
+    :is(#login-page, #register-page) .auth-bg-scene::after {
         /* Extend by one full tile: the right edge never empties, and each
            transform ends exactly at the start of the next repeated tile. */
         inset: 0 calc(-1 * var(--auth-star-tile)) 0 0 !important;
@@ -2240,7 +2240,7 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
         animation: edunityAuthStarDrift var(--auth-star-period) linear infinite !important;
     }
 
-    #login-page .auth-bg-scene::before {
+    :is(#login-page, #register-page) .auth-bg-scene::before {
         --auth-star-tile: 528px;
         --auth-star-period: 15s;
         background:
@@ -2252,7 +2252,7 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
         opacity: .53 !important;
     }
 
-    #login-page .auth-bg-scene::after {
+    :is(#login-page, #register-page) .auth-bg-scene::after {
         --auth-star-tile: 432px;
         --auth-star-period: 25s;
         background:
@@ -2269,14 +2269,14 @@ body.light-theme #login-page .auth-password-shell > input:autofill {
 }
 
 /* Leave the existing still background visible when motion is disabled. */
-html:is(.reduce-app-motion, .performance-mode) #login-page .auth-container::before,
-html:is(.reduce-app-motion, .performance-mode) #login-page .auth-container::after {
+html:is(.reduce-app-motion, .performance-mode) :is(#login-page, #register-page) .auth-container::before,
+html:is(.reduce-app-motion, .performance-mode) :is(#login-page, #register-page) .auth-container::after {
     animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #login-page .auth-container::before,
-    #login-page .auth-container::after {
+    :is(#login-page, #register-page) .auth-container::before,
+    :is(#login-page, #register-page) .auth-container::after {
         animation: none !important;
     }
 }
