@@ -1,0 +1,153 @@
+/* A neutral sidebar; the product marks are the only multicolor icons in the menu. */
+#app-page .sidebar {
+    --sidebar-symbol: #b8c3d8;
+    --sidebar-symbol-bg: #202633;
+    --sidebar-rule: #353e51;
+    --sidebar-section-bg: #191e28;
+    --sidebar-link: #b9c3d5;
+    --sidebar-strong: #eef2fa;
+    --sidebar-row-hover: #252d3c;
+    --sidebar-row-active: #29324d;
+    --sidebar-selected: #acb9fa;
+}
+
+body:is(.light-theme, .light-mode, [data-theme="light"]) #app-page .sidebar {
+    --sidebar-symbol: #41516b;
+    --sidebar-symbol-bg: #eef1f7;
+    --sidebar-rule: #dbe2ee;
+    --sidebar-section-bg: #f7f8fb;
+    --sidebar-link: #40506a;
+    --sidebar-strong: #24334e;
+    --sidebar-row-hover: #ecf0f8;
+    --sidebar-row-active: #e8ecfa;
+    --sidebar-selected: #4b5aa3;
+}
+
+#app-page .sidebar .sidebar-logo > span {
+    background: none !important;
+    color: var(--sidebar-strong) !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+/* Important matches the existing main CSS cascade; scope stays inside the sidebar. */
+#app-page .sidebar .sidebar-nav > .nav-item {
+    color: var(--sidebar-link) !important;
+    box-shadow: none !important;
+}
+
+#app-page .sidebar .sidebar-nav > .nav-item:hover {
+    color: var(--sidebar-strong) !important;
+    background: var(--sidebar-row-hover) !important;
+}
+
+#app-page .sidebar .sidebar-nav > .nav-item.active {
+    color: var(--sidebar-strong) !important;
+    background: var(--sidebar-row-active) !important;
+    border-color: transparent !important;
+    box-shadow: inset 2px 0 0 var(--sidebar-selected) !important;
+}
+
+#app-page .sidebar .sidebar-nav > .nav-item > .sidebar-icon {
+    color: var(--sidebar-symbol) !important;
+    background: var(--sidebar-symbol-bg) !important;
+    border: 1px solid var(--sidebar-rule) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+#app-page .sidebar .sidebar-nav > .nav-item > .sidebar-icon svg {
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+}
+
+#app-page .sidebar .sidebar-nav > .nav-item:is(.active, :hover) > .sidebar-icon {
+    color: var(--sidebar-selected) !important;
+}
+
+#app-page .sidebar .sidebar-nav > .nav-item > .nav-label {
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+    line-height: 1.25;
+}
+
+#app-page .sidebar .sidebar-footer .sidebar-theme {
+    background: var(--sidebar-symbol-bg) !important;
+    border-color: var(--sidebar-rule) !important;
+    box-shadow: none !important;
+}
+
+#app-page .sidebar .sidebar-nav .google-tools-sidebar {
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 0;
+    max-width: calc(100% - 20px) !important;
+    margin: 12px 10px 10px !important;
+    padding: 10px !important;
+    border-color: var(--sidebar-rule);
+    border-radius: 14px;
+    background: var(--sidebar-section-bg);
+}
+
+#app-page .sidebar .google-tools-sidebar h2 {
+    margin: 2px 4px 8px;
+    color: var(--sidebar-link);
+    font-weight: 700;
+    letter-spacing: .07em;
+}
+
+#app-page .sidebar .google-tools-list { gap: 3px; }
+
+#app-page .sidebar .google-tool-link {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px;
+    min-height: 44px;
+    padding: 5px;
+    color: var(--sidebar-link);
+    font-weight: 600;
+    border-radius: 9px;
+}
+
+#app-page .sidebar .google-tool-link:is(:hover, :focus-visible) {
+    color: var(--sidebar-strong);
+    border-color: var(--sidebar-rule);
+    background: var(--sidebar-row-hover);
+    transform: none;
+}
+
+#app-page .sidebar .google-tool-link:focus-visible {
+    outline: 2px solid var(--sidebar-selected);
+    outline-offset: -2px;
+}
+
+#app-page .sidebar .google-tool-link > span:last-child {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+#app-page .sidebar .google-tool-link > .google-tool-icon {
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: var(--sidebar-symbol-bg);
+    border: 1px solid var(--sidebar-rule);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+#app-page .sidebar .google-tool-icon img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+/* The legacy 900px rule hid Google shortcuts on an already visible sidebar.
+   Between 769 and 900px the app uses the desktop toggle, not .sidebar.open. */
+@media (769px <= width <= 900px) {
+    #app-page:not(.sidebar-collapsed) .sidebar .google-tools-sidebar {
+        display: block !important;
+    }
+}
