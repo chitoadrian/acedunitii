@@ -46,8 +46,13 @@ test('Public privacy notice is linked from landing and registration; landing hea
     assert.equal(headings[0], 1);
     assert.equal(headings.filter(h => h === 1).length, 1);
     assert.ok(headings.every((heading, i) => i === 0 || heading <= headings[i - 1] + 1));
-    assert.match(landing, /<a href="privacidad.html">/);
+    assert.equal((landing.match(/href="privacidad\.html"/g) || []).length, 1);
+    assert.match(landing, /<footer class="landing-footer reveal">\s*<p>&copy;[^<]*<\/p>\s*<p class="privacy-link landing-privacy-link"><a href="privacidad.html">Política de privacidad<\/a>/);
     assert.match(html, /id="register-privacy-notice"[^>]*>[^<]*<a href="privacidad.html"/);
-    assert.match(read('privacidad.html'), /<link rel="canonical" href="https:\/\/edunity\.me\/privacidad\.html">/);
+    const privacy = read('privacidad.html');
+    assert.match(privacy, /<link rel="canonical" href="https:\/\/edunity\.me\/privacidad\.html">/);
+    assert.match(privacy, /<header class="privacy-document-header">\s*<img class="privacy-document-logo"[^>]+alt="Logo de AC Edunity"/);
+    assert.match(privacy, /<h1>Política de privacidad<\/h1>/);
+    assert.doesNotMatch(privacy, /mailto:|@gmail\.com|privacidad@edunity\.me/);
     assert.match(read('sitemap.xml'), /<loc>https:\/\/edunity\.me\/privacidad\.html<\/loc>/);
 });

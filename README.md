@@ -39,7 +39,7 @@ Abre `http://127.0.0.1:8080/`. No hay compilación del frontend. La vista local 
 
 - [Guía técnica](GUIA_TECNICA.html), [inicio rápido](INICIO_RAPIDO.txt), [funciones](FEATURES.txt) e [índice de archivos](INDEX.txt).
 - [Años lectivos](docs/academic-years.md), [reportes académicos](docs/annual-academic-reports.md) y [activos de marca](docs/branding.md).
-- [Operación segura del sitio](docs/site-security.md) y [aviso de privacidad](https://edunity.me/privacidad.html).
+- [Operación segura del sitio](docs/site-security.md) y [política de privacidad](https://edunity.me/privacidad.html).
 
 Con una versión moderna de Node.js, las pruebas del frontend se pueden ejecutar sin tocar datos de producción. La suite completa necesita resolver `acorn` y `@electric-sql/pglite`; el guion de navegador separado tiene requisitos adicionales descritos en la documentación.
 
